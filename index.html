@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="WC 2026">
+<title>FIFA World Cup 2026 — Guest Guide (UAE Time) | Rosewood Abu Dhabi</title>
+<style>
+  :root{--black:#000;--cream:#ECEBD9;--offwhite:#F5F3EA;--forest:#2C3E2D;--green:#4A6741;--gold:#C9A227;--charcoal:#2B2B2B;--grey:#8A8A8A;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Georgia","Times New Roman",serif;background:var(--cream);color:var(--charcoal);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  header{background:var(--black);color:#fff;text-align:center;padding:34px 20px 26px;}
+  header .property{font-family:Arial,Helvetica,sans-serif;letter-spacing:.42em;font-size:12px;text-transform:uppercase;color:var(--gold);margin-bottom:13px;}
+  header h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:21px;line-height:1.3;}
+  header .dates{font-size:13px;color:#cfcabe;margin-top:10px;letter-spacing:.05em;}
+  .tabs{display:flex;justify-content:center;background:var(--black);}
+  .tab{font-family:Arial,sans-serif;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#cfcabe;padding:14px 24px;cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;}
+  .tab:hover{color:#fff;}
+  .tab.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:700;}
+  .controls{background:var(--forest);padding:16px 20px;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+  .controls-inner{max-width:1080px;margin:0 auto;}
+  .controls input{width:100%;padding:12px 18px;border:none;border-radius:2px;font-size:15px;font-family:inherit;background:var(--offwhite);color:var(--charcoal);outline:none;}
+  .controls input::placeholder{color:#9a9a8e;}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;}
+  .chip{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#e8e6d8;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);padding:6px 13px;border-radius:20px;cursor:pointer;transition:all .15s;}
+  .chip:hover{background:rgba(255,255,255,.2);}
+  .chip.active{background:var(--gold);color:#2b2b2b;border-color:var(--gold);font-weight:700;}
+  .count{font-family:Arial,sans-serif;font-size:12px;color:#cfcabe;margin-top:10px;letter-spacing:.03em;}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 70px;}
+  .view{display:none;} .view.active{display:block;}
+  .daygroup{margin-bottom:24px;}
+  .dayhead{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:#fff;background:var(--green);padding:8px 14px;border-radius:3px 3px 0 0;}
+  table{width:100%;border-collapse:collapse;background:#fff;}
+  td{padding:11px 13px;font-size:14px;border-bottom:1px solid #e8e6d8;vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  tr.match:hover{background:var(--offwhite);}
+  .t-time{font-family:Arial,sans-serif;font-weight:700;color:var(--forest);white-space:nowrap;width:60px;}
+  .t-match{font-weight:600;}
+  .t-stage{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#fff;padding:3px 8px;border-radius:2px;white-space:nowrap;}
+  .t-venue{color:var(--grey);font-size:12.5px;}
+  .t-score{font-family:Arial,sans-serif;font-weight:700;color:var(--forest);white-space:nowrap;}
+  .grp-badge{display:inline-block;font-family:Arial,sans-serif;font-size:11px;font-weight:700;color:var(--green);background:var(--cream);border-radius:2px;padding:2px 7px;margin-right:6px;}
+  .s-Group{background:#6b7d62;}.s-Round32{background:#4A6741;}.s-Round16{background:#3a5435;}.s-Quarter{background:#2C3E2D;}.s-Semi{background:#243024;}.s-Third{background:#8a6d1f;}.s-Final{background:var(--gold);color:#2b2b2b;}
+  .no-results{display:none;text-align:center;padding:40px;color:var(--grey);font-style:italic;}
+  .tracker-intro{font-size:14px;color:var(--charcoal);background:var(--offwhite);border-left:4px solid var(--green);padding:14px 18px;margin-bottom:22px;border-radius:2px;}
+  .tracker-intro .reset{float:right;font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--green);border:none;padding:7px 14px;border-radius:3px;cursor:pointer;}
+  .tracker-intro .reset:hover{background:var(--forest);}
+  .groups-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .gcard{background:#fff;border:1px solid #e0ddcd;border-radius:4px;overflow:hidden;}
+  .gcard h3{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:14px;color:#fff;background:var(--forest);padding:10px 14px;}
+  .standings{width:100%;border-collapse:collapse;}
+  .standings th{font-family:Arial,sans-serif;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--grey);font-weight:700;padding:7px 5px;text-align:center;border-bottom:2px solid #e8e6d8;}
+  .standings th.team{text-align:left;padding-left:14px;}
+  .standings td{padding:8px 5px;font-size:13px;text-align:center;border-bottom:1px solid #f0eee2;}
+  .standings td.team{text-align:left;padding-left:14px;font-weight:600;}
+  .standings td.pts{font-family:Arial,sans-serif;font-weight:700;color:var(--forest);}
+  .standings tr.qual td.team{border-left:3px solid var(--gold);padding-left:11px;}
+  .pos{color:var(--grey);font-size:11px;width:20px;}
+  .fixtures{border-top:1px solid #e8e6d8;}
+  .fixrow{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:12.5px;border-bottom:1px solid #f3f1e6;}
+  .fixrow:last-child{border-bottom:none;}
+  .fixrow .ft{font-family:Arial,sans-serif;color:var(--grey);font-size:11px;width:46px;white-space:nowrap;}
+  .fixrow .fa{flex:1;text-align:right;}
+  .fixrow .fb{flex:1;text-align:left;}
+  .fixrow input{width:34px;text-align:center;font-family:Arial,sans-serif;font-size:13px;padding:4px;border:1px solid #cdcab8;border-radius:3px;background:var(--offwhite);}
+  .fixrow input:focus{outline:none;border-color:var(--green);background:#fff;}
+  .fixrow .dash{color:var(--grey);font-family:Arial,sans-serif;}
+  /* bracket */
+  .round{margin-bottom:30px;}
+  .round h3{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:14px;color:#fff;background:var(--forest);padding:9px 14px;border-radius:3px 3px 0 0;}
+  .round.final h3{background:var(--gold);color:#2b2b2b;}
+  .ko-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px;}
+  .ko-grid.one{grid-template-columns:1fr;max-width:430px;}
+  .kocard{background:#fff;border:1px solid #e0ddcd;border-radius:4px;padding:12px 14px;}
+  .kocard .kohead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
+  .kocard .kom{font-family:Arial,sans-serif;font-weight:700;font-size:12px;color:var(--green);letter-spacing:.04em;}
+  .kocard .kowhen{font-family:Arial,sans-serif;font-size:11px;color:var(--grey);}
+  .koteam{display:flex;align-items:center;gap:8px;padding:5px 0;}
+  .koteam input.tname{flex:1;font-family:inherit;font-size:13.5px;padding:6px 8px;border:1px solid #e0ddcd;border-radius:3px;background:#fff;color:var(--charcoal);min-width:0;}
+  .koteam input.tname.auto{background:#eef2ea;color:var(--forest);font-style:italic;}
+  .koteam input.tname::placeholder{color:#b3b1a2;font-style:italic;}
+  .koteam input.tname.win{font-weight:700;font-style:normal;}
+  .koteam input.kos{width:38px;text-align:center;font-family:Arial,sans-serif;font-size:13px;padding:6px 3px;border:1px solid #cdcab8;border-radius:3px;background:var(--offwhite);}
+  .koteam input.kos:focus,.koteam input.tname:focus{outline:none;border-color:var(--green);background:#fff;}
+  .kocard .kovenue{font-size:11.5px;color:var(--grey);margin-top:8px;}
+  .kocard .konote{font-size:11px;color:#b4632a;margin-top:6px;font-style:italic;}
+  footer{max-width:1080px;margin:0 auto;padding:0 16px 60px;font-size:12.5px;color:var(--grey);}
+  footer .note{border-top:1px solid #d8d5c4;padding-top:18px;}
+  @media(max-width:720px){
+    header h1{font-size:17px;}.tab{padding:13px 14px;font-size:11.5px;}
+    .groups-grid,.ko-grid{grid-template-columns:1fr;}
+    td{padding:9px 7px;font-size:13px;}.t-venue{display:none;}.t-time{width:48px;}
+  }
+
+  /* where to watch */
+  .watch-search{width:100%;padding:12px 16px;border:1px solid #d8d5c4;border-radius:3px;font-size:15px;font-family:inherit;background:#fff;color:var(--charcoal);outline:none;margin-bottom:22px;}
+  .watch-search:focus{border-color:var(--green);}
+  .watch h2{font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--forest);border-bottom:2px solid var(--gold);padding-bottom:8px;margin:6px 0 6px;}
+  .watch .section-note{font-size:13.5px;color:var(--grey);font-style:italic;margin-bottom:18px;}
+  .tod{background:var(--offwhite);border-left:4px solid var(--green);padding:18px 22px;margin-bottom:8px;border-radius:2px;}
+  .tod p.lead{margin-bottom:12px;font-size:14.5px;}
+  ol.steps{list-style:none;counter-reset:s;}
+  ol.steps li{counter-increment:s;position:relative;padding:7px 0 7px 42px;font-size:14.5px;border-bottom:1px solid #e3e1d2;}
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;background:var(--forest);color:#fff;border-radius:50%;font-family:Arial,sans-serif;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .tip{margin-top:14px;font-size:13.5px;background:#eef2ea;border-radius:2px;padding:11px 15px;color:var(--green);}
+  .tip strong{color:var(--forest);}
+  .vgroup-label{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;color:var(--green);margin:24px 0 11px;font-weight:700;}
+  .venue{background:#fff;border:1px solid #e0ddcd;border-radius:3px;padding:16px 20px;margin-bottom:13px;transition:box-shadow .15s;}
+  .venue:hover{box-shadow:0 3px 14px rgba(44,62,45,.12);}
+  .venue .vname{font-family:Arial,sans-serif;font-weight:700;font-size:15.5px;color:var(--forest);}
+  .venue .vmeta{font-size:12.5px;color:var(--grey);margin:3px 0 8px;letter-spacing:.03em;}
+  .venue .vdesc{font-size:14px;}
+  .venue .vtag{display:inline-block;font-family:Arial,sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--cream);color:var(--green);padding:3px 9px;border-radius:2px;margin-top:9px;}
+  .vnotice{background:#f6ece4;border-left:4px solid #b4632a;padding:13px 17px;font-size:13.5px;color:#7a3f17;margin-bottom:13px;border-radius:2px;}
+  .vnotice strong{text-transform:uppercase;letter-spacing:.05em;font-family:Arial,sans-serif;font-size:11.5px;}
+  .watch-noresults{display:none;text-align:center;padding:26px;color:var(--grey);font-style:italic;}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="property">Rosewood Abu Dhabi</div>
+  <h1>FIFA World Cup 2026 &mdash; Guest Guide</h1>
+  <div class="dates">11 June &ndash; 19 July 2026 &middot; 104 matches &middot; all times UAE (GST, UTC+4)</div>
+</header>
+<div class="tabs">
+  <div class="tab active" data-view="schedule">Schedule</div>
+  <div class="tab" data-view="tracker">Group Tables</div>
+  <div class="tab" data-view="bracket">Bracket</div>
+  <div class="tab" data-view="watch">Where to Watch</div>
+</div>
+<div class="controls" id="schedule-controls">
+  <div class="controls-inner">
+    <input type="text" id="search" placeholder="Search team, city, venue or date &mdash; e.g. Brazil, semifinal, 14 Jun, Dallas&hellip;" autocomplete="off">
+    <div class="filters" id="filters">
+      <span class="chip active" data-stage="all">All</span>
+      <span class="chip" data-stage="Group Stage">Group</span>
+      <span class="chip" data-stage="Round of 32">R32</span>
+      <span class="chip" data-stage="Round of 16">R16</span>
+      <span class="chip" data-stage="Quarterfinal">QF</span>
+      <span class="chip" data-stage="Semifinal">SF</span>
+      <span class="chip" data-stage="Third Place">3rd</span>
+      <span class="chip" data-stage="Final">Final</span>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="view active" id="view-schedule">
+    <div id="schedule"></div>
+    <div class="no-results" id="noResults">No matches found &mdash; try a team, city, stage or date, or clear the search.</div>
+  </div>
+  <div class="view" id="view-tracker">
+    <div class="tracker-intro"><button class="reset" id="resetBtn">Reset scores</button>Enter the final score for each group match as it finishes &mdash; the standings recalculate automatically. Top two of each group (gold bar) advance directly; the best third-placed sides also progress. Scores save on this device when the file is opened directly.</div>
+    <div class="groups-grid" id="groupsGrid"></div>
+  </div>
+  <div class="view" id="view-bracket">
+    <div class="tracker-intro"><button class="reset" id="resetKoBtn">Reset bracket</button>The knockout tree follows FIFA's official match numbering (M73&ndash;M104). Group winners and runners-up fill in automatically once a group's six matches are complete; enter each knockout score and the winner carries forward on its own. Pale green names are auto-filled &mdash; type over any slot to set it manually (e.g. third-place qualifiers, or a penalty-shootout result).</div>
+    <div id="bracketWrap"></div>
+  </div>
+  <div class="view" id="view-watch">
+    <div class="watch">
+      <input type="text" class="watch-search" id="watchSearch" placeholder="Search venues or keywords &mdash; e.g. terrace, close, pub, Yas&hellip;" autocomplete="off">
+      <h2>Watching In-Room &mdash; TOD App</h2>
+      <p class="section-note">No free-to-air coverage in the UAE &mdash; all matches are on beIN. The easiest route for guests is the TOD streaming app.</p>
+      <div class="tod" data-keywords="tod app stream in-room streaming bein fifa download subscribe plan channel main">
+        <p class="lead">Walk guests through these steps:</p>
+        <ol class="steps">
+          <li>Download <strong>TOD</strong> from the App Store or Google Play (or visit tod.tv).</li>
+          <li>Sign up with an email address.</li>
+          <li>Tap on <strong>Main</strong>.</li>
+          <li>Choose <strong>FIFA</strong>.</li>
+          <li>Subscribe to the preferred plan.</li>
+        </ol>
+        <div class="tip"><strong>Tip:</strong> matches play on the beIN SPORTS MAX channels (1&ndash;6), English and Arabic commentary. Suggest guests set up and test it before kick-off &mdash; not at 2am when the match starts.</div>
+      </div>
+      <h2 style="margin-top:34px;">Watching Out &mdash; Recommended Venues</h2>
+      <p class="section-note">Match the recommendation to what the guest wants. Always call ahead to confirm the match is showing and book the table.</p>
+      <div class="vgroup-label" data-vgroup>Quick &amp; Close</div>
+      <div class="venue" data-keywords="craft galleria al maryah close quick walk casual sports bar steps">
+        <div class="vname">Craft</div><div class="vmeta">The Galleria, Al Maryah Island &middot; steps away</div>
+        <div class="vdesc">Casual sports-bar vibe right on our doorstep. Check with them which matches they are showing that day.</div><span class="vtag">Closest &middot; Casual</span>
+      </div>
+      <div class="venue" data-keywords="captains arms captain le meridien al zahiyah pub english outdoor led screen football fan club close 5 min">
+        <div class="vname">Captain&#39;s Arms</div><div class="vmeta">Le M&eacute;ridien Abu Dhabi, Al Zahiyah &middot; &plusmn;5 min</div>
+        <div class="vdesc">A proper English pub with a giant outdoor LED screen over the Village; the hotel runs its Football Fan Club during all live matches. The classic pub-atmosphere pick.</div><span class="vtag">Pub &middot; Outdoor screen</span>
+      </div>
+      <div class="vnotice" data-keywords="loca galleria closed technical issue do not send hold">
+        <strong>On hold</strong><br>Loca at The Galleria is currently off our list due to technical issues with their screenings &mdash; please do not send guests there until further notice.
+      </div>
+      <div class="vgroup-label" data-vgroup>By the Water / Terrace</div>
+      <div class="venue" data-keywords="stars n bars yas marina terrace water waterfront screens group 20 min">
+        <div class="vname">Stars &#39;N&#39; Bars</div><div class="vmeta">Yas Marina &middot; &plusmn;20 min</div>
+        <div class="vdesc">Classic sports bar with screens everywhere and a terrace overlooking the marina. Great for groups &mdash; ask for terrace seating when booking, as most screens are indoors.</div><span class="vtag">Terrace &middot; Marina view</span>
+      </div>
+      <div class="venue" data-keywords="lock stock barrel yas bay water lively loud live music post match entertainment group night 20 min">
+        <div class="vname">Lock, Stock &amp; Barrel</div><div class="vmeta">Yas Bay &middot; &plusmn;20 min</div>
+        <div class="vdesc">Louder and livelier, with big screens, live music and post-match entertainment. Best for groups who want a proper night of it.</div><span class="vtag">Lively &middot; Groups</span>
+      </div>
+      <div class="vgroup-label" data-vgroup>Something Special / Different</div>
+      <div class="venue" data-keywords="broadway emirates palace mandarin oriental elevated special beautiful refined couples vip no minimum spend 15 min corniche">
+        <div class="vname">Broadway</div><div class="vmeta">Emirates Palace Mandarin Oriental &middot; &plusmn;15 min</div>
+        <div class="vdesc">Selected matches in a genuinely beautiful setting &mdash; no tickets and no minimum spend. The recommendation for couples, VIPs, or anyone making a night of it.</div><span class="vtag">Refined &middot; VIP</span>
+      </div>
+      <div class="venue" data-keywords="bridges bar fairmont bab al bahr grand mosque hotel sports bar relaxed five star world cup live 15 min refined">
+        <div class="vname">Bridges Bar</div><div class="vmeta">Fairmont Bab Al Bahr &middot; &plusmn;15 min</div>
+        <div class="vdesc">The hotel runs a dedicated World Cup Live programme here. A comfortable hotel sports bar near the Grand Mosque &mdash; a good shout for guests who want the match in a relaxed five-star setting rather than a packed pub.</div><span class="vtag">Hotel bar &middot; Relaxed</span>
+      </div>
+      <div class="watch-noresults" id="watchNoResults">No venues match that &mdash; try another word, or clear the search.</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="note">Times in UAE Standard Time (GST, UTC+4); post-midnight kick-offs appear on the UAE calendar date. Group standings sort by points, then goal difference, then goals scored (simplified &mdash; FIFA applies further tie-breakers such as head-to-head). Knockout pairings and the M73&ndash;M104 progression are per FIFA's official bracket; the eight third-placed qualifiers and their group assignments are decided by FIFA's allocation table once the group stage ends, so those R32 slots are entered manually. Source: official FIFA schedule and bracket via FIFA.com, CBS Sports, ESPN &amp; Al Jazeera, verified 14 June 2026. &middot; Prepared by Uche, Concierge Supervisor.</div>
+</footer>
+<script>
+const MATCHES=[{"n": 1, "date": "11 Jun 2026", "day": "Thu", "iso": "2026-06-11", "time": "23:00", "stage": "Group Stage", "grp": "A", "match": "Mexico vs South Africa", "venue": "Mexico City Stadium (Estadio Azteca)", "city": "Mexico City", "country": "Mexico", "local": "13:00 local"}, {"n": 2, "date": "12 Jun 2026", "day": "Fri", "iso": "2026-06-12", "time": "06:00", "stage": "Group Stage", "grp": "A", "match": "South Korea vs Czechia", "venue": "Estadio Guadalajara", "city": "Zapopan", "country": "Mexico", "local": "20:00 local"}, {"n": 3, "date": "12 Jun 2026", "day": "Fri", "iso": "2026-06-12", "time": "23:00", "stage": "Group Stage", "grp": "B", "match": "Canada vs Bosnia & Herzegovina", "venue": "Toronto Stadium", "city": "Toronto", "country": "Canada", "local": "15:00 ET"}, {"n": 4, "date": "13 Jun 2026", "day": "Sat", "iso": "2026-06-13", "time": "05:00", "stage": "Group Stage", "grp": "D", "match": "USA vs Paraguay", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "18:00 PT"}, {"n": 5, "date": "13 Jun 2026", "day": "Sat", "iso": "2026-06-13", "time": "23:00", "stage": "Group Stage", "grp": "B", "match": "Qatar vs Switzerland", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "country": "USA", "local": "12:00 PT"}, {"n": 6, "date": "14 Jun 2026", "day": "Sun", "iso": "2026-06-14", "time": "02:00", "stage": "Group Stage", "grp": "C", "match": "Brazil vs Morocco", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "18:00 ET"}, {"n": 7, "date": "14 Jun 2026", "day": "Sun", "iso": "2026-06-14", "time": "05:00", "stage": "Group Stage", "grp": "C", "match": "Haiti vs Scotland", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "21:00 ET"}, {"n": 8, "date": "14 Jun 2026", "day": "Sun", "iso": "2026-06-14", "time": "08:00", "stage": "Group Stage", "grp": "D", "match": "Australia vs Turkiye", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "21:00 PT (13 Jun)"}, {"n": 9, "date": "14 Jun 2026", "day": "Sun", "iso": "2026-06-14", "time": "21:00", "stage": "Group Stage", "grp": "E", "match": "Germany vs Curacao", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "12:00 CT"}, {"n": 10, "date": "15 Jun 2026", "day": "Mon", "iso": "2026-06-15", "time": "00:00", "stage": "Group Stage", "grp": "F", "match": "Netherlands vs Japan", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "15:00 CT"}, {"n": 11, "date": "15 Jun 2026", "day": "Mon", "iso": "2026-06-15", "time": "03:00", "stage": "Group Stage", "grp": "E", "match": "Ivory Coast vs Ecuador", "venue": "Philadelphia Stadium", "city": "Philadelphia", "country": "USA", "local": "19:00 ET"}, {"n": 12, "date": "15 Jun 2026", "day": "Mon", "iso": "2026-06-15", "time": "06:00", "stage": "Group Stage", "grp": "F", "match": "Sweden vs Tunisia", "venue": "Estadio Monterrey", "city": "Guadalupe", "country": "Mexico", "local": "20:00 local"}, {"n": 13, "date": "15 Jun 2026", "day": "Mon", "iso": "2026-06-15", "time": "20:00", "stage": "Group Stage", "grp": "H", "match": "Spain vs Cape Verde", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "12:00 ET"}, {"n": 14, "date": "15 Jun 2026", "day": "Mon", "iso": "2026-06-15", "time": "23:00", "stage": "Group Stage", "grp": "G", "match": "Belgium vs Egypt", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "12:00 PT"}, {"n": 15, "date": "16 Jun 2026", "day": "Tue", "iso": "2026-06-16", "time": "02:00", "stage": "Group Stage", "grp": "H", "match": "Saudi Arabia vs Uruguay", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "18:00 ET"}, {"n": 16, "date": "16 Jun 2026", "day": "Tue", "iso": "2026-06-16", "time": "05:00", "stage": "Group Stage", "grp": "G", "match": "Iran vs New Zealand", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "18:00 PT"}, {"n": 17, "date": "16 Jun 2026", "day": "Tue", "iso": "2026-06-16", "time": "23:00", "stage": "Group Stage", "grp": "I", "match": "France vs Senegal", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "15:00 ET"}, {"n": 18, "date": "17 Jun 2026", "day": "Wed", "iso": "2026-06-17", "time": "02:00", "stage": "Group Stage", "grp": "I", "match": "Iraq vs Norway", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "18:00 ET"}, {"n": 19, "date": "17 Jun 2026", "day": "Wed", "iso": "2026-06-17", "time": "05:00", "stage": "Group Stage", "grp": "J", "match": "Argentina vs Algeria", "venue": "Kansas City Stadium", "city": "Kansas City", "country": "USA", "local": "20:00 CT"}, {"n": 20, "date": "17 Jun 2026", "day": "Wed", "iso": "2026-06-17", "time": "08:00", "stage": "Group Stage", "grp": "J", "match": "Austria vs Jordan", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "country": "USA", "local": "21:00 PT (16 Jun)"}, {"n": 21, "date": "17 Jun 2026", "day": "Wed", "iso": "2026-06-17", "time": "21:00", "stage": "Group Stage", "grp": "K", "match": "Portugal vs DR Congo", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "12:00 CT"}, {"n": 22, "date": "18 Jun 2026", "day": "Thu", "iso": "2026-06-18", "time": "00:00", "stage": "Group Stage", "grp": "L", "match": "England vs Croatia", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "15:00 CT"}, {"n": 23, "date": "18 Jun 2026", "day": "Thu", "iso": "2026-06-18", "time": "03:00", "stage": "Group Stage", "grp": "L", "match": "Ghana vs Panama", "venue": "Toronto Stadium", "city": "Toronto", "country": "Canada", "local": "19:00 ET"}, {"n": 24, "date": "18 Jun 2026", "day": "Thu", "iso": "2026-06-18", "time": "06:00", "stage": "Group Stage", "grp": "K", "match": "Uzbekistan vs Colombia", "venue": "Mexico City Stadium (Estadio Azteca)", "city": "Mexico City", "country": "Mexico", "local": "20:00 local"}, {"n": 25, "date": "18 Jun 2026", "day": "Thu", "iso": "2026-06-18", "time": "20:00", "stage": "Group Stage", "grp": "A", "match": "Czechia vs South Africa", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "12:00 ET"}, {"n": 26, "date": "18 Jun 2026", "day": "Thu", "iso": "2026-06-18", "time": "23:00", "stage": "Group Stage", "grp": "B", "match": "Switzerland vs Bosnia & Herzegovina", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "12:00 PT"}, {"n": 27, "date": "19 Jun 2026", "day": "Fri", "iso": "2026-06-19", "time": "02:00", "stage": "Group Stage", "grp": "B", "match": "Canada vs Qatar", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "15:00 PT"}, {"n": 28, "date": "19 Jun 2026", "day": "Fri", "iso": "2026-06-19", "time": "05:00", "stage": "Group Stage", "grp": "A", "match": "Mexico vs South Korea", "venue": "Estadio Guadalajara", "city": "Zapopan", "country": "Mexico", "local": "19:00 local"}, {"n": 29, "date": "19 Jun 2026", "day": "Fri", "iso": "2026-06-19", "time": "23:00", "stage": "Group Stage", "grp": "D", "match": "USA vs Australia", "venue": "Seattle Stadium", "city": "Seattle", "country": "USA", "local": "12:00 PT"}, {"n": 30, "date": "20 Jun 2026", "day": "Sat", "iso": "2026-06-20", "time": "02:00", "stage": "Group Stage", "grp": "C", "match": "Scotland vs Morocco", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "18:00 ET"}, {"n": 31, "date": "20 Jun 2026", "day": "Sat", "iso": "2026-06-20", "time": "04:30", "stage": "Group Stage", "grp": "C", "match": "Brazil vs Haiti", "venue": "Philadelphia Stadium", "city": "Philadelphia", "country": "USA", "local": "20:30 ET"}, {"n": 32, "date": "20 Jun 2026", "day": "Sat", "iso": "2026-06-20", "time": "08:00", "stage": "Group Stage", "grp": "D", "match": "Turkiye vs Paraguay", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "country": "USA", "local": "21:00 PT (19 Jun)"}, {"n": 33, "date": "20 Jun 2026", "day": "Sat", "iso": "2026-06-20", "time": "21:00", "stage": "Group Stage", "grp": "F", "match": "Netherlands vs Sweden", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "12:00 CT"}, {"n": 34, "date": "21 Jun 2026", "day": "Sun", "iso": "2026-06-21", "time": "00:00", "stage": "Group Stage", "grp": "E", "match": "Germany vs Ivory Coast", "venue": "Toronto Stadium", "city": "Toronto", "country": "Canada", "local": "16:00 ET"}, {"n": 35, "date": "21 Jun 2026", "day": "Sun", "iso": "2026-06-21", "time": "04:00", "stage": "Group Stage", "grp": "E", "match": "Ecuador vs Curacao", "venue": "Kansas City Stadium", "city": "Kansas City", "country": "USA", "local": "19:00 CT"}, {"n": 36, "date": "21 Jun 2026", "day": "Sun", "iso": "2026-06-21", "time": "08:00", "stage": "Group Stage", "grp": "F", "match": "Tunisia vs Japan", "venue": "Estadio Monterrey", "city": "Guadalupe", "country": "Mexico", "local": "22:00 local (20 Jun)"}, {"n": 37, "date": "21 Jun 2026", "day": "Sun", "iso": "2026-06-21", "time": "20:00", "stage": "Group Stage", "grp": "H", "match": "Spain vs Saudi Arabia", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "12:00 ET"}, {"n": 38, "date": "21 Jun 2026", "day": "Sun", "iso": "2026-06-21", "time": "23:00", "stage": "Group Stage", "grp": "G", "match": "Belgium vs Iran", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "12:00 PT"}, {"n": 39, "date": "22 Jun 2026", "day": "Mon", "iso": "2026-06-22", "time": "02:00", "stage": "Group Stage", "grp": "H", "match": "Uruguay vs Cape Verde", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "18:00 ET"}, {"n": 40, "date": "22 Jun 2026", "day": "Mon", "iso": "2026-06-22", "time": "05:00", "stage": "Group Stage", "grp": "G", "match": "New Zealand vs Egypt", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "18:00 PT"}, {"n": 41, "date": "22 Jun 2026", "day": "Mon", "iso": "2026-06-22", "time": "21:00", "stage": "Group Stage", "grp": "J", "match": "Argentina vs Austria", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "12:00 CT"}, {"n": 42, "date": "23 Jun 2026", "day": "Tue", "iso": "2026-06-23", "time": "01:00", "stage": "Group Stage", "grp": "I", "match": "France vs Iraq", "venue": "Philadelphia Stadium", "city": "Philadelphia", "country": "USA", "local": "17:00 ET"}, {"n": 43, "date": "23 Jun 2026", "day": "Tue", "iso": "2026-06-23", "time": "04:00", "stage": "Group Stage", "grp": "I", "match": "Norway vs Senegal", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "20:00 ET"}, {"n": 44, "date": "23 Jun 2026", "day": "Tue", "iso": "2026-06-23", "time": "07:00", "stage": "Group Stage", "grp": "J", "match": "Jordan vs Algeria", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "country": "USA", "local": "20:00 PT"}, {"n": 45, "date": "23 Jun 2026", "day": "Tue", "iso": "2026-06-23", "time": "21:00", "stage": "Group Stage", "grp": "K", "match": "Portugal vs Uzbekistan", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "12:00 CT"}, {"n": 46, "date": "24 Jun 2026", "day": "Wed", "iso": "2026-06-24", "time": "00:00", "stage": "Group Stage", "grp": "L", "match": "England vs Ghana", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "16:00 ET"}, {"n": 47, "date": "24 Jun 2026", "day": "Wed", "iso": "2026-06-24", "time": "03:00", "stage": "Group Stage", "grp": "L", "match": "Panama vs Croatia", "venue": "Toronto Stadium", "city": "Toronto", "country": "Canada", "local": "19:00 ET"}, {"n": 48, "date": "24 Jun 2026", "day": "Wed", "iso": "2026-06-24", "time": "06:00", "stage": "Group Stage", "grp": "K", "match": "Colombia vs DR Congo", "venue": "Estadio Guadalajara", "city": "Zapopan", "country": "Mexico", "local": "20:00 local"}, {"n": 49, "date": "24 Jun 2026", "day": "Wed", "iso": "2026-06-24", "time": "23:00", "stage": "Group Stage", "grp": "B", "match": "Switzerland vs Canada", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "12:00 PT"}, {"n": 50, "date": "24 Jun 2026", "day": "Wed", "iso": "2026-06-24", "time": "23:00", "stage": "Group Stage", "grp": "B", "match": "Bosnia & Herzegovina vs Qatar", "venue": "Seattle Stadium", "city": "Seattle", "country": "USA", "local": "12:00 PT"}, {"n": 51, "date": "25 Jun 2026", "day": "Thu", "iso": "2026-06-25", "time": "02:00", "stage": "Group Stage", "grp": "C", "match": "Scotland vs Brazil", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "18:00 ET"}, {"n": 52, "date": "25 Jun 2026", "day": "Thu", "iso": "2026-06-25", "time": "02:00", "stage": "Group Stage", "grp": "C", "match": "Morocco vs Haiti", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "18:00 ET"}, {"n": 53, "date": "25 Jun 2026", "day": "Thu", "iso": "2026-06-25", "time": "05:00", "stage": "Group Stage", "grp": "A", "match": "Czechia vs Mexico", "venue": "Mexico City Stadium (Estadio Azteca)", "city": "Mexico City", "country": "Mexico", "local": "19:00 local"}, {"n": 54, "date": "25 Jun 2026", "day": "Thu", "iso": "2026-06-25", "time": "05:00", "stage": "Group Stage", "grp": "A", "match": "South Africa vs South Korea", "venue": "Estadio Monterrey", "city": "Guadalupe", "country": "Mexico", "local": "19:00 local"}, {"n": 55, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "00:00", "stage": "Group Stage", "grp": "E", "match": "Ecuador vs Germany", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "16:00 ET"}, {"n": 56, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "00:00", "stage": "Group Stage", "grp": "E", "match": "Curacao vs Ivory Coast", "venue": "Philadelphia Stadium", "city": "Philadelphia", "country": "USA", "local": "16:00 ET"}, {"n": 57, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "03:00", "stage": "Group Stage", "grp": "F", "match": "Japan vs Sweden", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "18:00 CT"}, {"n": 58, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "03:00", "stage": "Group Stage", "grp": "F", "match": "Tunisia vs Netherlands", "venue": "Kansas City Stadium", "city": "Kansas City", "country": "USA", "local": "18:00 CT"}, {"n": 59, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "06:00", "stage": "Group Stage", "grp": "D", "match": "Turkiye vs USA", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "19:00 PT"}, {"n": 60, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "06:00", "stage": "Group Stage", "grp": "D", "match": "Paraguay vs Australia", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "country": "USA", "local": "19:00 PT"}, {"n": 61, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "23:00", "stage": "Group Stage", "grp": "I", "match": "Norway vs France", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "15:00 ET"}, {"n": 62, "date": "26 Jun 2026", "day": "Fri", "iso": "2026-06-26", "time": "23:00", "stage": "Group Stage", "grp": "I", "match": "Senegal vs Iraq", "venue": "Toronto Stadium", "city": "Toronto", "country": "Canada", "local": "15:00 ET"}, {"n": 63, "date": "27 Jun 2026", "day": "Sat", "iso": "2026-06-27", "time": "04:00", "stage": "Group Stage", "grp": "H", "match": "Cape Verde vs Saudi Arabia", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "19:00 CT"}, {"n": 64, "date": "27 Jun 2026", "day": "Sat", "iso": "2026-06-27", "time": "04:00", "stage": "Group Stage", "grp": "H", "match": "Uruguay vs Spain", "venue": "Estadio Guadalajara", "city": "Zapopan", "country": "Mexico", "local": "18:00 local"}, {"n": 65, "date": "27 Jun 2026", "day": "Sat", "iso": "2026-06-27", "time": "07:00", "stage": "Group Stage", "grp": "G", "match": "Egypt vs Iran", "venue": "Seattle Stadium", "city": "Seattle", "country": "USA", "local": "20:00 PT"}, {"n": 66, "date": "27 Jun 2026", "day": "Sat", "iso": "2026-06-27", "time": "07:00", "stage": "Group Stage", "grp": "G", "match": "New Zealand vs Belgium", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "20:00 PT"}, {"n": 67, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "01:00", "stage": "Group Stage", "grp": "L", "match": "Panama vs England", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "17:00 ET"}, {"n": 68, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "01:00", "stage": "Group Stage", "grp": "L", "match": "Croatia vs Ghana", "venue": "Philadelphia Stadium", "city": "Philadelphia", "country": "USA", "local": "17:00 ET"}, {"n": 69, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "03:30", "stage": "Group Stage", "grp": "K", "match": "Colombia vs Portugal", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "19:30 ET"}, {"n": 70, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "03:30", "stage": "Group Stage", "grp": "K", "match": "DR Congo vs Uzbekistan", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "19:30 ET"}, {"n": 71, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "06:00", "stage": "Group Stage", "grp": "J", "match": "Algeria vs Austria", "venue": "Kansas City Stadium", "city": "Kansas City", "country": "USA", "local": "21:00 CT"}, {"n": 72, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "06:00", "stage": "Group Stage", "grp": "J", "match": "Jordan vs Argentina", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "21:00 CT"}, {"n": 73, "date": "28 Jun 2026", "day": "Sun", "iso": "2026-06-28", "time": "23:00", "stage": "Round of 32", "grp": "R32", "match": "Runners-up A vs Runners-up B", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "12:00 PT"}, {"n": 74, "date": "29 Jun 2026", "day": "Mon", "iso": "2026-06-29", "time": "21:00", "stage": "Round of 32", "grp": "R32", "match": "Winners C vs Runners-up F", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "12:00 CT"}, {"n": 75, "date": "30 Jun 2026", "day": "Tue", "iso": "2026-06-30", "time": "00:30", "stage": "Round of 32", "grp": "R32", "match": "Winners E vs 3rd Place (A/B/C/D/F)", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "16:30 ET"}, {"n": 76, "date": "30 Jun 2026", "day": "Tue", "iso": "2026-06-30", "time": "05:00", "stage": "Round of 32", "grp": "R32", "match": "Winners F vs Runners-up C", "venue": "Estadio Monterrey", "city": "Guadalupe", "country": "Mexico", "local": "19:00 local"}, {"n": 77, "date": "30 Jun 2026", "day": "Tue", "iso": "2026-06-30", "time": "21:00", "stage": "Round of 32", "grp": "R32", "match": "Runners-up E vs Runners-up I", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "12:00 CT"}, {"n": 78, "date": "01 Jul 2026", "day": "Wed", "iso": "2026-07-01", "time": "01:00", "stage": "Round of 32", "grp": "R32", "match": "Winners I vs 3rd Place (C/D/F/G/H)", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "17:00 ET"}, {"n": 79, "date": "01 Jul 2026", "day": "Wed", "iso": "2026-07-01", "time": "05:00", "stage": "Round of 32", "grp": "R32", "match": "Winners A vs 3rd Place (C/E/F/H/I)", "venue": "Mexico City Stadium (Estadio Azteca)", "city": "Mexico City", "country": "Mexico", "local": "19:00 local"}, {"n": 80, "date": "01 Jul 2026", "day": "Wed", "iso": "2026-07-01", "time": "20:00", "stage": "Round of 32", "grp": "R32", "match": "Winners L vs 3rd Place (E/H/I/J/K)", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "12:00 ET"}, {"n": 81, "date": "02 Jul 2026", "day": "Thu", "iso": "2026-07-02", "time": "00:00", "stage": "Round of 32", "grp": "R32", "match": "Winners G vs 3rd Place (A/E/H/I/J)", "venue": "Seattle Stadium", "city": "Seattle", "country": "USA", "local": "13:00 PT"}, {"n": 82, "date": "02 Jul 2026", "day": "Thu", "iso": "2026-07-02", "time": "04:00", "stage": "Round of 32", "grp": "R32", "match": "Winners D vs 3rd Place (B/E/F/I/J)", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "country": "USA", "local": "17:00 PT"}, {"n": 83, "date": "02 Jul 2026", "day": "Thu", "iso": "2026-07-02", "time": "23:00", "stage": "Round of 32", "grp": "R32", "match": "Winners H vs Runners-up J", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "12:00 PT"}, {"n": 84, "date": "03 Jul 2026", "day": "Fri", "iso": "2026-07-03", "time": "03:00", "stage": "Round of 32", "grp": "R32", "match": "Runners-up K vs Runners-up L", "venue": "Toronto Stadium", "city": "Toronto", "country": "Canada", "local": "19:00 ET"}, {"n": 85, "date": "03 Jul 2026", "day": "Fri", "iso": "2026-07-03", "time": "07:00", "stage": "Round of 32", "grp": "R32", "match": "Winners B vs 3rd Place (E/F/G/I/J)", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "20:00 PT"}, {"n": 86, "date": "03 Jul 2026", "day": "Fri", "iso": "2026-07-03", "time": "22:00", "stage": "Round of 32", "grp": "R32", "match": "Runners-up D vs Runners-up G", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "13:00 CT"}, {"n": 87, "date": "04 Jul 2026", "day": "Sat", "iso": "2026-07-04", "time": "02:00", "stage": "Round of 32", "grp": "R32", "match": "Winners J vs Runners-up H", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "18:00 ET"}, {"n": 88, "date": "04 Jul 2026", "day": "Sat", "iso": "2026-07-04", "time": "05:30", "stage": "Round of 32", "grp": "R32", "match": "Winners K vs 3rd Place (D/E/I/J/L)", "venue": "Kansas City Stadium", "city": "Kansas City", "country": "USA", "local": "20:30 CT"}, {"n": 89, "date": "04 Jul 2026", "day": "Sat", "iso": "2026-07-04", "time": "21:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 1 (TBD)", "venue": "Houston Stadium", "city": "Houston", "country": "USA", "local": "12:00 CT"}, {"n": 90, "date": "05 Jul 2026", "day": "Sun", "iso": "2026-07-05", "time": "01:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 2 (TBD)", "venue": "Philadelphia Stadium", "city": "Philadelphia", "country": "USA", "local": "17:00 ET"}, {"n": 91, "date": "06 Jul 2026", "day": "Mon", "iso": "2026-07-06", "time": "00:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 3 (TBD)", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "16:00 ET"}, {"n": 92, "date": "06 Jul 2026", "day": "Mon", "iso": "2026-07-06", "time": "04:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 4 (TBD)", "venue": "Mexico City Stadium (Estadio Azteca)", "city": "Mexico City", "country": "Mexico", "local": "18:00 local"}, {"n": 93, "date": "06 Jul 2026", "day": "Mon", "iso": "2026-07-06", "time": "23:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 5 (TBD)", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "14:00 CT"}, {"n": 94, "date": "07 Jul 2026", "day": "Tue", "iso": "2026-07-07", "time": "04:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 6 (TBD)", "venue": "Seattle Stadium", "city": "Seattle", "country": "USA", "local": "17:00 PT"}, {"n": 95, "date": "07 Jul 2026", "day": "Tue", "iso": "2026-07-07", "time": "20:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 7 (TBD)", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "12:00 ET"}, {"n": 96, "date": "08 Jul 2026", "day": "Wed", "iso": "2026-07-08", "time": "00:00", "stage": "Round of 16", "grp": "R16", "match": "Round of 16 - Match 8 (TBD)", "venue": "BC Place", "city": "Vancouver", "country": "Canada", "local": "13:00 PT"}, {"n": 97, "date": "10 Jul 2026", "day": "Fri", "iso": "2026-07-10", "time": "00:00", "stage": "Quarterfinal", "grp": "QF", "match": "Quarterfinal 1 (TBD)", "venue": "Boston Stadium", "city": "Boston", "country": "USA", "local": "16:00 ET"}, {"n": 98, "date": "10 Jul 2026", "day": "Fri", "iso": "2026-07-10", "time": "23:00", "stage": "Quarterfinal", "grp": "QF", "match": "Quarterfinal 2 (TBD)", "venue": "Los Angeles Stadium", "city": "Los Angeles", "country": "USA", "local": "12:00 PT"}, {"n": 99, "date": "12 Jul 2026", "day": "Sun", "iso": "2026-07-12", "time": "01:00", "stage": "Quarterfinal", "grp": "QF", "match": "Quarterfinal 3 (TBD)", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "17:00 ET"}, {"n": 100, "date": "12 Jul 2026", "day": "Sun", "iso": "2026-07-12", "time": "05:00", "stage": "Quarterfinal", "grp": "QF", "match": "Quarterfinal 4 (TBD)", "venue": "Kansas City Stadium", "city": "Kansas City", "country": "USA", "local": "20:00 CT"}, {"n": 101, "date": "14 Jul 2026", "day": "Tue", "iso": "2026-07-14", "time": "23:00", "stage": "Semifinal", "grp": "SF", "match": "Semifinal 1 (TBD)", "venue": "Dallas Stadium", "city": "Dallas", "country": "USA", "local": "14:00 CT"}, {"n": 102, "date": "15 Jul 2026", "day": "Wed", "iso": "2026-07-15", "time": "23:00", "stage": "Semifinal", "grp": "SF", "match": "Semifinal 2 (TBD)", "venue": "Atlanta Stadium", "city": "Atlanta", "country": "USA", "local": "15:00 ET"}, {"n": 103, "date": "19 Jul 2026", "day": "Sun", "iso": "2026-07-19", "time": "01:00", "stage": "Third Place", "grp": "3rd", "match": "Third-Place Match (TBD)", "venue": "Miami Stadium", "city": "Miami", "country": "USA", "local": "17:00 ET"}, {"n": 104, "date": "19 Jul 2026", "day": "Sun", "iso": "2026-07-19", "time": "23:00", "stage": "Final", "grp": "Final", "match": "FINAL (TBD)", "venue": "New York New Jersey Stadium", "city": "East Rutherford, NJ", "country": "USA", "local": "15:00 ET"}];
+const GROUPS={"A": ["Mexico", "South Africa", "South Korea", "Czechia"], "B": ["Canada", "Bosnia & Herzegovina", "Qatar", "Switzerland"], "D": ["USA", "Paraguay", "Australia", "Turkiye"], "C": ["Brazil", "Morocco", "Haiti", "Scotland"], "E": ["Germany", "Curacao", "Ivory Coast", "Ecuador"], "F": ["Netherlands", "Japan", "Sweden", "Tunisia"], "H": ["Spain", "Cape Verde", "Saudi Arabia", "Uruguay"], "G": ["Belgium", "Egypt", "Iran", "New Zealand"], "I": ["France", "Senegal", "Iraq", "Norway"], "J": ["Argentina", "Algeria", "Austria", "Jordan"], "K": ["Portugal", "DR Congo", "Uzbekistan", "Colombia"], "L": ["England", "Croatia", "Ghana", "Panama"]};
+const SEED={"1": [2, 0], "2": [2, 1]};
+const KO=[{"id": 73, "stage": "R32", "date": "28 Jun", "day": "Sun", "time": "23:00", "venue": "Los Angeles Stadium", "city": "Los Angeles", "s": ["2A", "2B"]}, {"id": 74, "stage": "R32", "date": "30 Jun", "day": "Tue", "time": "00:30", "venue": "Boston Stadium", "city": "Boston", "s": ["1E", "3ABCDF"]}, {"id": 75, "stage": "R32", "date": "30 Jun", "day": "Tue", "time": "05:00", "venue": "Estadio Monterrey", "city": "Guadalupe", "s": ["1F", "2C"]}, {"id": 76, "stage": "R32", "date": "29 Jun", "day": "Mon", "time": "21:00", "venue": "Houston Stadium", "city": "Houston", "s": ["1C", "2F"]}, {"id": 77, "stage": "R32", "date": "01 Jul", "day": "Wed", "time": "01:00", "venue": "New York New Jersey Stadium", "city": "East Rutherford", "s": ["1I", "3CDFGH"]}, {"id": 78, "stage": "R32", "date": "30 Jun", "day": "Tue", "time": "21:00", "venue": "Dallas Stadium", "city": "Dallas", "s": ["2E", "2I"]}, {"id": 79, "stage": "R32", "date": "01 Jul", "day": "Wed", "time": "05:00", "venue": "Mexico City Stadium", "city": "Mexico City", "s": ["1A", "3CEFHI"]}, {"id": 80, "stage": "R32", "date": "01 Jul", "day": "Wed", "time": "20:00", "venue": "Atlanta Stadium", "city": "Atlanta", "s": ["1L", "3EHIJK"]}, {"id": 81, "stage": "R32", "date": "02 Jul", "day": "Thu", "time": "04:00", "venue": "San Francisco Bay Area Stadium", "city": "San Francisco", "s": ["1D", "3BEFIJ"]}, {"id": 82, "stage": "R32", "date": "02 Jul", "day": "Thu", "time": "00:00", "venue": "Seattle Stadium", "city": "Seattle", "s": ["1G", "3AEHIJ"]}, {"id": 83, "stage": "R32", "date": "03 Jul", "day": "Fri", "time": "03:00", "venue": "Toronto Stadium", "city": "Toronto", "s": ["2K", "2L"]}, {"id": 84, "stage": "R32", "date": "02 Jul", "day": "Thu", "time": "23:00", "venue": "Los Angeles Stadium", "city": "Los Angeles", "s": ["1H", "2J"]}, {"id": 85, "stage": "R32", "date": "03 Jul", "day": "Fri", "time": "07:00", "venue": "BC Place", "city": "Vancouver", "s": ["1B", "3EFGIJ"]}, {"id": 86, "stage": "R32", "date": "04 Jul", "day": "Sat", "time": "02:00", "venue": "Miami Stadium", "city": "Miami", "s": ["1J", "2H"]}, {"id": 87, "stage": "R32", "date": "04 Jul", "day": "Sat", "time": "05:30", "venue": "Kansas City Stadium", "city": "Kansas City", "s": ["1K", "3DEIJL"]}, {"id": 88, "stage": "R32", "date": "03 Jul", "day": "Fri", "time": "22:00", "venue": "Dallas Stadium", "city": "Dallas", "s": ["2D", "2G"]}, {"id": 89, "stage": "R16", "date": "05 Jul", "day": "Sun", "time": "01:00", "venue": "Philadelphia Stadium", "city": "Philadelphia", "s": ["W74", "W77"]}, {"id": 90, "stage": "R16", "date": "04 Jul", "day": "Sat", "time": "21:00", "venue": "Houston Stadium", "city": "Houston", "s": ["W73", "W75"]}, {"id": 91, "stage": "R16", "date": "06 Jul", "day": "Mon", "time": "00:00", "venue": "New York New Jersey Stadium", "city": "East Rutherford", "s": ["W76", "W78"]}, {"id": 92, "stage": "R16", "date": "06 Jul", "day": "Mon", "time": "04:00", "venue": "Mexico City Stadium", "city": "Mexico City", "s": ["W79", "W80"]}, {"id": 93, "stage": "R16", "date": "06 Jul", "day": "Mon", "time": "23:00", "venue": "Dallas Stadium", "city": "Dallas", "s": ["W83", "W84"]}, {"id": 94, "stage": "R16", "date": "07 Jul", "day": "Tue", "time": "04:00", "venue": "Seattle Stadium", "city": "Seattle", "s": ["W81", "W82"]}, {"id": 95, "stage": "R16", "date": "07 Jul", "day": "Tue", "time": "20:00", "venue": "Atlanta Stadium", "city": "Atlanta", "s": ["W86", "W88"]}, {"id": 96, "stage": "R16", "date": "08 Jul", "day": "Wed", "time": "00:00", "venue": "BC Place", "city": "Vancouver", "s": ["W85", "W87"]}, {"id": 97, "stage": "QF", "date": "10 Jul", "day": "Fri", "time": "00:00", "venue": "Boston Stadium", "city": "Boston", "s": ["W89", "W90"]}, {"id": 98, "stage": "QF", "date": "10 Jul", "day": "Fri", "time": "23:00", "venue": "Los Angeles Stadium", "city": "Los Angeles", "s": ["W93", "W94"]}, {"id": 99, "stage": "QF", "date": "12 Jul", "day": "Sun", "time": "01:00", "venue": "Miami Stadium", "city": "Miami", "s": ["W91", "W92"]}, {"id": 100, "stage": "QF", "date": "12 Jul", "day": "Sun", "time": "05:00", "venue": "Kansas City Stadium", "city": "Kansas City", "s": ["W95", "W96"]}, {"id": 101, "stage": "SF", "date": "14 Jul", "day": "Tue", "time": "23:00", "venue": "Dallas Stadium", "city": "Dallas", "s": ["W97", "W98"]}, {"id": 102, "stage": "SF", "date": "15 Jul", "day": "Wed", "time": "23:00", "venue": "Atlanta Stadium", "city": "Atlanta", "s": ["W99", "W100"]}, {"id": 103, "stage": "3rd", "date": "19 Jul", "day": "Sun", "time": "01:00", "venue": "Miami Stadium", "city": "Miami", "s": ["L101", "L102"]}, {"id": 104, "stage": "Final", "date": "19 Jul", "day": "Sun", "time": "23:00", "venue": "New York New Jersey Stadium", "city": "East Rutherford", "s": ["W101", "W102"]}];
+const KO_BY_ID={}; KO.forEach(k=>KO_BY_ID[k.id]=k);
+const stageClass={"Group Stage":"s-Group","Round of 32":"s-Round32","Round of 16":"s-Round16","Quarterfinal":"s-Quarter","Semifinal":"s-Semi","Third Place":"s-Third","Final":"s-Final"};
+const stageShort={"Group Stage":"Group","Round of 32":"R32","Round of 16":"R16","Quarterfinal":"QF","Semifinal":"SF","Third Place":"3rd Place","Final":"Final"};
+
+const SKEY="rwad_wc2026_scores", KKEY="rwad_wc2026_ko";
+let scores={}, koScores={}, koTeams={};
+function load(){
+  try{const s=localStorage.getItem(SKEY); scores = s?JSON.parse(s):JSON.parse(JSON.stringify(SEED));}catch(e){scores=JSON.parse(JSON.stringify(SEED));}
+  try{const k=localStorage.getItem(KKEY); if(k){const o=JSON.parse(k); koScores=o.s||{}; koTeams=o.t||{};}}catch(e){}
+}
+function saveScores(){try{localStorage.setItem(SKEY,JSON.stringify(scores));}catch(e){}}
+function saveKO(){try{localStorage.setItem(KKEY,JSON.stringify({s:koScores,t:koTeams}));}catch(e){}}
+load();
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const v=t.dataset.view;
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    document.getElementById('view-'+v).classList.add('active');
+    document.getElementById('schedule-controls').style.display=(v==='schedule')?'block':'none';
+    if(v==='tracker')renderTracker();
+    if(v==='bracket')renderBracket();
+  });
+});
+
+/* schedule */
+const schedule=document.getElementById('schedule'),search=document.getElementById('search'),countEl=document.getElementById('count'),noResults=document.getElementById('noResults');
+let activeStage="all";
+function renderSchedule(){
+  const q=search.value.toLowerCase().trim();schedule.innerHTML="";
+  let shown=0,cur=null,table=null;
+  MATCHES.forEach(m=>{
+    if(activeStage!=="all"&&m.stage!==activeStage)return;
+    const hay=(m.match+" "+m.venue+" "+m.city+" "+m.country+" "+m.stage+" "+m.grp+" "+m.date+" "+m.day+" "+m.time).toLowerCase();
+    if(q&&!hay.includes(q))return;
+    shown++;const dk=m.day+", "+m.date;
+    if(dk!==cur){cur=dk;const dg=document.createElement('div');dg.className='daygroup';const dh=document.createElement('div');dh.className='dayhead';dh.textContent=dk;dg.appendChild(dh);table=document.createElement('table');dg.appendChild(table);schedule.appendChild(dg);}
+    const gb=(m.stage==="Group Stage")?'<span class="grp-badge">'+m.grp+'</span>':'';
+    const sc=scores[m.n];let scoreCell=(sc&&sc[0]!==""&&sc[1]!=="")?'<td class="t-score">'+sc[0]+'&ndash;'+sc[1]+'</td>':'<td class="t-score" style="color:#bcbcae;">&ndash;</td>';
+    const tr=document.createElement('tr');tr.className='match';
+    tr.innerHTML='<td class="t-time">'+m.time+'</td><td><span class="t-stage '+stageClass[m.stage]+'">'+stageShort[m.stage]+'</span></td><td class="t-match">'+gb+m.match+'</td>'+scoreCell+'<td class="t-venue">'+m.venue+', '+m.city+'</td>';
+    table.appendChild(tr);
+  });
+  noResults.style.display=shown?'none':'block';
+  countEl.textContent=shown+(shown===1?" match":" matches")+" shown"+(q||activeStage!=="all"?" (filtered)":"");
+}
+search.addEventListener('input',renderSchedule);
+document.getElementById('filters').addEventListener('click',e=>{if(!e.target.classList.contains('chip'))return;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));e.target.classList.add('active');activeStage=e.target.dataset.stage;renderSchedule();});
+
+/* group standings */
+const gsMatches=MATCHES.filter(m=>m.stage==="Group Stage");
+const groupsGrid=document.getElementById('groupsGrid');
+function computeStandings(g){
+  const t={};GROUPS[g].forEach(x=>t[x]={team:x,P:0,W:0,D:0,L:0,GF:0,GA:0,GD:0,Pts:0});
+  gsMatches.filter(m=>m.grp===g).forEach(m=>{
+    const sc=scores[m.n];if(!sc||sc[0]===""||sc[1]==="")return;
+    const a=m.match.split(" vs ")[0].trim(),b=m.match.split(" vs ")[1].trim();
+    const ga=parseInt(sc[0],10),gb=parseInt(sc[1],10);if(isNaN(ga)||isNaN(gb))return;
+    t[a].P++;t[b].P++;t[a].GF+=ga;t[a].GA+=gb;t[b].GF+=gb;t[b].GA+=ga;
+    if(ga>gb){t[a].W++;t[a].Pts+=3;t[b].L++;}else if(gb>ga){t[b].W++;t[b].Pts+=3;t[a].L++;}else{t[a].D++;t[b].D++;t[a].Pts++;t[b].Pts++;}
+  });
+  Object.values(t).forEach(x=>x.GD=x.GF-x.GA);
+  return Object.values(t).sort((x,y)=>y.Pts-x.Pts||y.GD-x.GD||y.GF-x.GF||x.team.localeCompare(y.team));
+}
+function groupComplete(g){return gsMatches.filter(m=>m.grp===g).every(m=>{const s=scores[m.n];return s&&s[0]!==""&&s[1]!=="";});}
+function groupPos(g,pos){if(!groupComplete(g))return "";const st=computeStandings(g);return st[pos-1].team;}
+function refocus(container,sel){const a=document.activeElement;if(!a||!a.dataset)return;const k=JSON.stringify([a.dataset.n,a.dataset.side,a.dataset.ko,a.dataset.kos,a.dataset.field]);}
+function renderTracker(){
+  groupsGrid.innerHTML="";
+  Object.keys(GROUPS).forEach(g=>{
+    const card=document.createElement('div');card.className='gcard';
+    let h='<h3>Group '+g+'</h3><table class="standings"><tr><th class="pos"></th><th class="team">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>';
+    computeStandings(g).forEach((t,i)=>{h+='<tr'+(i<2?' class="qual"':'')+'><td class="pos">'+(i+1)+'</td><td class="team">'+t.team+'</td><td>'+t.P+'</td><td>'+t.W+'</td><td>'+t.D+'</td><td>'+t.L+'</td><td>'+(t.GD>0?'+':'')+t.GD+'</td><td class="pts">'+t.Pts+'</td></tr>';});
+    h+='</table><div class="fixtures">';
+    gsMatches.filter(m=>m.grp===g).forEach(m=>{
+      const a=m.match.split(" vs ")[0].trim(),b=m.match.split(" vs ")[1].trim();const sc=scores[m.n]||["",""];
+      h+='<div class="fixrow"><span class="ft">'+m.date.slice(0,6)+'</span><span class="fa">'+a+'</span><input type="number" min="0" inputmode="numeric" data-n="'+m.n+'" data-side="0" value="'+(sc[0]!=null?sc[0]:"")+'"><span class="dash">&ndash;</span><input type="number" min="0" inputmode="numeric" data-n="'+m.n+'" data-side="1" value="'+(sc[1]!=null?sc[1]:"")+'"><span class="fb">'+b+'</span></div>';
+    });
+    h+='</div>';card.innerHTML=h;groupsGrid.appendChild(card);
+  });
+  groupsGrid.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      const n=e.target.dataset.n,side=+e.target.dataset.side;
+      if(!scores[n])scores[n]=["",""];scores[n][side]=e.target.value;saveScores();
+      const dn=n,ds=side;renderTracker();
+      const sel=groupsGrid.querySelector('input[data-n="'+dn+'"][data-side="'+ds+'"]');if(sel){const v=sel.value;sel.focus();sel.value="";sel.value=v;}
+    });
+  });
+}
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm("Clear all entered group scores and restore only the official completed results?")){scores=JSON.parse(JSON.stringify(SEED));saveScores();renderTracker();renderSchedule();}});
+
+/* bracket */
+const bracketWrap=document.getElementById('bracketWrap');
+function fmtLabel(tok){
+  let m;
+  if(m=tok.match(/^1([A-L])$/))return "Winners "+m[1];
+  if(m=tok.match(/^2([A-L])$/))return "Runners-up "+m[1];
+  if(m=tok.match(/^3([A-L]+)$/))return "3rd: "+m[1].split("").join("/");
+  if(m=tok.match(/^W(\d+)$/))return "Winner M"+m[1];
+  if(m=tok.match(/^L(\d+)$/))return "Loser M"+m[1];
+  return tok;
+}
+function resolveSlot(tok){
+  let m;
+  if(m=tok.match(/^1([A-L])$/))return groupPos(m[1],1);
+  if(m=tok.match(/^2([A-L])$/))return groupPos(m[1],2);
+  if(/^3/.test(tok))return "";
+  if(m=tok.match(/^W(\d+)$/))return matchWinner(+m[1]);
+  if(m=tok.match(/^L(\d+)$/))return matchLoser(+m[1]);
+  return "";
+}
+function hasOverride(id,side){return koTeams[id]&&koTeams[id][side]!=null&&koTeams[id][side]!=="";}
+function effTeam(id,side){if(hasOverride(id,side))return koTeams[id][side];return resolveSlot(KO_BY_ID[id].s[side]);}
+function koDecided(id){const s=koScores[id];return s&&s[0]!==""&&s[1]!==""&&parseInt(s[0],10)!==parseInt(s[1],10);}
+function matchWinner(id){if(!koDecided(id))return "";const s=koScores[id];return effTeam(id,parseInt(s[0],10)>parseInt(s[1],10)?0:1);}
+function matchLoser(id){if(!koDecided(id))return "";const s=koScores[id];return effTeam(id,parseInt(s[0],10)>parseInt(s[1],10)?1:0);}
+const roundDefs=[["R32","Round of 32"],["R16","Round of 16"],["QF","Quarter-finals"],["SF","Semi-finals"],["3rd","Third-place Play-off"],["Final","Final"]];
+function renderBracket(){
+  bracketWrap.innerHTML="";
+  roundDefs.forEach(([code,title])=>{
+    const matches=KO.filter(k=>k.stage===code);
+    const sec=document.createElement('div');sec.className='round'+(code==='Final'?' final':'');
+    let h='<h3>'+title+'</h3><div class="ko-grid'+(matches.length===1?' one':'')+'">';
+    matches.forEach(k=>{
+      const sc=koScores[k.id]||["",""];
+      const win=matchWinner(k.id);
+      h+='<div class="kocard"><div class="kohead"><span class="kom">M'+k.id+'</span><span class="kowhen">'+k.day+' '+k.date+' &middot; '+k.time+'</span></div>';
+      for(let side=0;side<2;side++){
+        const eff=effTeam(k.id,side);const isWin=win&&eff===win&&koDecided(k.id);
+        const cls='tname'+(hasOverride(k.id,side)?'':(eff?' auto':''))+(isWin?' win':'');
+        h+='<div class="koteam"><input class="'+cls+'" type="text" data-ko="'+k.id+'" data-side="'+side+'" data-field="team" value="'+(hasOverride(k.id,side)?koTeams[k.id][side].replace(/"/g,'&quot;'):(eff?eff.replace(/"/g,'&quot;'):""))+'" placeholder="'+fmtLabel(k.s[side])+'"><input class="kos" type="number" min="0" inputmode="numeric" data-ko="'+k.id+'" data-side="'+side+'" data-field="score" value="'+(sc[side]!=null?sc[side]:"")+'"></div>';
+      }
+      h+='<div class="kovenue">'+k.venue+', '+k.city+'</div>';
+      const s=koScores[k.id];
+      if(s&&s[0]!==""&&s[1]!==""&&parseInt(s[0],10)===parseInt(s[1],10))h+='<div class="konote">Level score &mdash; type the team that advanced into the next round, or adjust the score.</div>';
+      h+='</div>';
+    });
+    h+='</div>';sec.innerHTML=h;bracketWrap.appendChild(sec);
+  });
+  bracketWrap.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',e=>{
+      const id=e.target.dataset.ko,side=+e.target.dataset.side,field=e.target.dataset.field;
+      if(field==='score'){if(!koScores[id])koScores[id]=["",""];koScores[id][side]=e.target.value;}
+      else{if(!koTeams[id])koTeams[id]=["",""];koTeams[id][side]=e.target.value;}
+      saveKO();
+      const di=id,ds=side,df=field;renderBracket();
+      const sel=bracketWrap.querySelector('input[data-ko="'+di+'"][data-side="'+ds+'"][data-field="'+df+'"]');
+      if(sel){const v=sel.value;sel.focus();try{sel.value="";sel.value=v;}catch(_){}}
+    });
+  });
+}
+document.getElementById('resetKoBtn').addEventListener('click',()=>{if(confirm("Clear all knockout scores and manual team entries?")){koScores={};koTeams={};saveKO();renderBracket();}});
+
+
+/* where to watch search */
+(function(){
+  var ws=document.getElementById('watchSearch');
+  if(!ws)return;
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#view-watch .venue, #view-watch .vnotice'));
+  var labels=Array.prototype.slice.call(document.querySelectorAll('#view-watch [data-vgroup]'));
+  var tod=document.querySelector('#view-watch .tod');
+  var nores=document.getElementById('watchNoResults');
+  ws.addEventListener('input',function(){
+    var q=this.value.toLowerCase().trim();var any=false;
+    cards.forEach(function(c){var hay=((c.getAttribute('data-keywords')||'')+' '+c.textContent).toLowerCase();var show=!q||hay.indexOf(q)>-1;c.style.display=show?'':'none';if(show)any=true;});
+    var todHay=((tod.getAttribute('data-keywords')||'')+' '+tod.textContent).toLowerCase();var todShow=!q||todHay.indexOf(q)>-1;tod.style.display=todShow?'':'none';if(todShow)any=true;
+    labels.forEach(function(g){var sib=g.nextElementSibling,vis=false;while(sib&&!sib.hasAttribute('data-vgroup')){if((sib.classList.contains('venue')||sib.classList.contains('vnotice'))&&sib.style.display!=='none')vis=true;sib=sib.nextElementSibling;}g.style.display=(!q||vis)?'':'none';});
+    nores.style.display=any?'none':'block';
+  });
+})();
+renderSchedule();
+</script>
+</body>
+</html>
